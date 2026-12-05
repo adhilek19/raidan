@@ -63,6 +63,16 @@
     [data-enter] {
       animation: heroEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
+    @keyframes promoSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-promo-slide {
+      animation: promoSlide 18s linear infinite;
+    }
+    .animate-promo-slide:hover {
+      animation-play-state: paused;
+    }
   </style>
 </head>
 <body class="bg-cream text-stone-900 font-sans antialiased selection:bg-crimson selection:text-white">
@@ -156,27 +166,37 @@
       </div>
     </section>
 
-    <!-- 5. SPLIT PROMO BANNER -->
+    <!-- 5. FULL-WIDTH PRODUCT SLIDER BANNER -->
     <section class="py-12 lg:py-16 bg-cream">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-2 rounded-3xl overflow-hidden shadow-lg border border-stone-200">
-          <div class="bg-cream-dark p-8 sm:p-12 flex flex-col justify-center space-y-4">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-crimson">Family Combo Pack</span>
-            <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 leading-tight">
-              Kerala Feast Trio — Save 15% Today
-            </h2>
-            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
-              Get our three bestselling jars (Fish Pickle, Beef Pickle, and Cut Mango Pickle, 500g each) packed fresh for your family table.
-            </p>
-            <div class="pt-2">
-              <button type="button" data-quick-order="p-1" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-forest hover:bg-forest-dark text-white font-bold text-sm transition active:scale-95">
-                <span>Order Feast Combo</span>
-                <span aria-hidden="true">→</span>
-              </button>
+        <div class="rounded-3xl overflow-hidden shadow-lg border border-stone-200 bg-terracotta py-8 sm:py-12 flex items-center relative">
+          <div class="flex gap-5 w-max animate-promo-slide px-3">
+              <div class="w-44 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-lg overflow-hidden">
+                <img src="images/Raidan Fish Tuna Pickle Poster.png" alt="Raidan Fish (Tuna) Pickle" class="w-full h-44 sm:h-52 object-contain">
+              </div>
+              <div class="w-44 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-lg overflow-hidden">
+                <img src="images/Raidan Dried Fish Pickle Jar Display.png" alt="Raidan Dried Fish Pickle" class="w-full h-44 sm:h-52 object-contain">
+              </div>
+              <div class="w-44 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-lg overflow-hidden">
+                <img src="images/Raidan Beef Pickle Showcase.png" alt="Raidan Beef Pickle" class="w-full h-44 sm:h-52 object-contain">
+              </div>
+              <div class="w-44 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-lg overflow-hidden">
+                <img src="images/Raidan Chicken Pickle Product Showcase.png" alt="Raidan Chicken Pickle" class="w-full h-44 sm:h-52 object-contain">
+              </div>
+              <!-- Duplicate set for seamless loop -->
+              <div class="w-44 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-lg overflow-hidden" aria-hidden="true">
+                <img src="images/Raidan Fish Tuna Pickle Poster.png" alt="" class="w-full h-44 sm:h-52 object-contain">
+              </div>
+              <div class="w-44 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-lg overflow-hidden" aria-hidden="true">
+                <img src="images/Raidan Dried Fish Pickle Jar Display.png" alt="" class="w-full h-44 sm:h-52 object-contain">
+              </div>
+              <div class="w-44 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-lg overflow-hidden" aria-hidden="true">
+                <img src="images/Raidan Beef Pickle Showcase.png" alt="" class="w-full h-44 sm:h-52 object-contain">
+              </div>
+              <div class="w-44 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-lg overflow-hidden" aria-hidden="true">
+                <img src="images/Raidan Chicken Pickle Product Showcase.png" alt="" class="w-full h-44 sm:h-52 object-contain">
+              </div>
             </div>
-          </div>
-          <div class="bg-terracotta p-8 sm:p-12 flex items-center justify-center relative">
-            <img src="images/product-2.jpg" alt="Raidan Kerala Feast Trio" class="w-64 h-64 sm:w-72 sm:h-72 object-cover rounded-2xl shadow-xl border-4 border-white/80">
           </div>
         </div>
       </div>
@@ -198,26 +218,20 @@
 
     <!-- 7. OUR JOURNEY -->
     <section id="journey" class="py-16 lg:py-24 bg-cream">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
-            <img src="images/product-1.jpg" alt="Hand-ground Malabar spices" class="w-full h-48 sm:h-60 object-cover rounded-2xl shadow-sm">
-            <img src="images/product-2.jpg" alt="Cold-pressed gingelly oil" class="w-full h-48 sm:h-60 object-cover rounded-2xl shadow-sm mt-6">
-          </div>
-          <div class="lg:col-span-6 space-y-5">
-            <span class="text-xs font-extrabold uppercase tracking-widest text-crimson">Our Story</span>
-            <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 leading-tight">
-              From a Kerala Family Kitchen to Tables Across India &amp; the GCC
-            </h2>
-            <p class="text-stone-600 leading-relaxed">
-              Every jar of Raidan Pickles is prepared in small batches using sun-dried spices, wood-churned sesame oil, and zero artificial preservatives. We slow-roast our masalas by hand so every spoonful carries the warmth of home.
-            </p>
-            <ul class="space-y-2.5 text-sm font-semibold text-stone-800">
-              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-forest"></span>100% Cold-Pressed Gingelly Oil</li>
-              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-forest"></span>Zero Artificial Preservatives or Vinegar</li>
-              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-forest"></span>Hygienically Sealed for Long-Distance Travel</li>
-            </ul>
-          </div>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="space-y-5">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-crimson">Our Story</span>
+          <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 leading-tight">
+            From a Kerala Family Kitchen to Tables Across India
+          </h2>
+          <p class="text-stone-600 leading-relaxed text-base sm:text-lg">
+            Every jar of Raidan Pickles is prepared in small batches using sun-dried spices, wood-churned sesame oil, and zero artificial preservatives. We slow-roast our masalas by hand so every spoonful carries the warmth of home.
+          </p>
+          <ul class="space-y-2.5 text-sm font-semibold text-stone-800 pt-2">
+            <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-forest"></span>100% Cold-Pressed Gingelly Oil</li>
+            <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-forest"></span>Zero Artificial Preservatives or Vinegar</li>
+            <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-forest"></span>Hygienically Sealed for Long-Distance Travel</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -250,7 +264,9 @@
         <div class="space-y-3">
           <h3 class="text-xs font-extrabold uppercase tracking-widest text-gold">Kitchen &amp; Orders</h3>
           <p class="text-sm text-white/80">Kozhikode, Kerala, India</p>
-          <p class="text-sm text-white/80">orders@raidanpickles.example</p>
+          <p class="text-sm text-white/80">
+            <a href="https://wa.me/919037432044" target="_blank" rel="noopener noreferrer" class="hover:text-white transition">+91 90374 32044</a>
+          </p>
           <button type="button" id="footer-bag-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-stone-900 font-bold text-xs hover:bg-gold-light transition">
             Open Cart
           </button>
@@ -259,7 +275,7 @@
 
       <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
         <p>&copy; 2026 Raidan Pickles. All rights reserved.</p>
-        <p>Handcrafted in Kerala • All-India &amp; GCC Shipping</p>
+        <p>Handcrafted in Kerala • All-India Shipping</p>
       </div>
     </div>
   </footer>
