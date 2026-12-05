@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Raidan Pickles — Authentic Homemade Kerala Pickles</title>
+  <meta name="description" content="Authentic homemade fish, beef, prawn, chicken, and garlic pickles from Kerala. Slow-cooked in cold-pressed oil with zero preservatives.">
+  <meta name="theme-color" content="#9E161B">
+  <link rel="icon" type="image/png" href="images/logo.png">
+
+  <!-- Google Fonts: Fraunces + Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,700;0,9..144,800;0,9..144,900;1,9..144,600;1,9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            crimson: {
+              DEFAULT: '#9E161B',
+              dark: '#7A1014',
+              light: '#C81E24'
+            },
+            forest: {
+              DEFAULT: '#143B27',
+              dark: '#0D281A',
+              light: '#1E5237'
+            },
+            gold: {
+              DEFAULT: '#D99B26',
+              light: '#F4C150'
+            },
+            cream: {
+              DEFAULT: '#FAF7F2',
+              dark: '#F1EAE0'
+            },
+            terracotta: '#B84A27'
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .animate-spin-slow {
+      animation: spinSlow 24s linear infinite;
+    }
+    @keyframes heroEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    [data-enter] {
+      animation: heroEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="bg-cream text-stone-900 font-sans antialiased selection:bg-crimson selection:text-white">
+
+  <!-- 2. MAIN HEADER / NAVBAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <a href="#hero" class="flex items-center gap-3 group" aria-label="Raidan Pickles Home">
+        <img src="images/logo.png" alt="Raidan Emblem" width="44" height="44" class="w-11 h-11 rounded-full object-cover border border-stone-200">
+        <div class="flex flex-col">
+          <span class="font-serif font-extrabold text-lg sm:text-xl text-stone-900 leading-tight tracking-tight">Raidan Pickles</span>
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-crimson">Authentic Homemade Taste</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-700" aria-label="Main Navigation">
+        <a href="#hero" class="hover:text-crimson transition-colors">Home</a>
+        <a href="#products" class="hover:text-crimson transition-colors">Products</a>
+        <a href="#journey" class="hover:text-crimson transition-colors">Our Story</a>
+        <a href="#footer" class="hover:text-crimson transition-colors">Contact</a>
+      </nav>
+
+      <!-- Utilities -->
+      <div class="flex items-center gap-2.5">
+        <button id="header-bag-btn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-full border border-stone-300 bg-cream hover:bg-cream-dark text-stone-900 text-sm font-bold transition active:scale-95" aria-label="Open Cart">
+          <svg class="w-4 h-4 text-stone-800" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span>Cart</span>
+          <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-crimson text-white text-xs font-extrabold">0</span>
+        </button>
+
+        <button id="header-order-btn" type="button" class="hidden sm:inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-crimson hover:bg-crimson-dark text-white text-sm font-bold transition active:scale-95">
+          <span>Order Pickles</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- 3. HERO SECTION (One section per screen) -->
+    <section id="hero" class="relative overflow-hidden bg-gradient-to-b from-white via-cream to-cream-dark min-h-[calc(100vh-72px)] flex items-start pt-0 pb-12 lg:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+          <!-- Left Narrative -->
+          <div class="lg:col-span-7 space-y-6 pt-2 lg:pt-20" data-enter>
+            <h1 class="font-serif font-black text-4xl sm:text-5xl lg:text-6xl text-stone-900 leading-[1.08] tracking-tight">
+              Taste the <span class="text-forest">Tradition,</span><br>
+              <span class="text-gold">Savor</span> the Authentic
+            </h1>
+
+            <p class="text-base sm:text-lg text-stone-600 max-w-xl leading-relaxed">
+              Authentic homemade Kerala pickles, slow-cooked in pure cold-pressed gingelly oil and hand-ground Malabar spices — crafted from our kitchen to your table.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#products" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-crimson hover:bg-crimson-dark text-white font-bold text-sm sm:text-base shadow-sm transition active:scale-95">
+                <span>Shop Pickles</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#journey" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full border-2 border-stone-800 text-stone-900 hover:bg-stone-900 hover:text-white font-bold text-sm sm:text-base transition active:scale-95">
+                <span>Read Our Story</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Showcase -->
+          <div class="lg:col-span-5 order-first lg:order-last relative flex items-start justify-center self-start" data-enter>
+            <img src="images/hero_page.png" alt="Raidan Homemade Kerala Pickles" class="w-full max-w-md h-auto object-contain block">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. CATEGORY FILTER & PAIRINGS SECTION -->
+    <section id="products" class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-crimson">Explore Our Kitchen</span>
+          <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 mt-1">Perfect Pairings for Your Meals</h2>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="pairings-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Rendered by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SPLIT PROMO BANNER -->
+    <section class="py-12 lg:py-16 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-2 rounded-3xl overflow-hidden shadow-lg border border-stone-200">
+          <div class="bg-cream-dark p-8 sm:p-12 flex flex-col justify-center space-y-4">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-crimson">Family Combo Pack</span>
+            <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 leading-tight">
+              Kerala Feast Trio — Save 15% Today
+            </h2>
+            <p class="text-stone-600 text-sm sm:text-base leading-relaxed">
+              Get our three bestselling jars (Fish Pickle, Beef Pickle, and Cut Mango Pickle, 500g each) packed fresh for your family table.
+            </p>
+            <div class="pt-2">
+              <button type="button" data-quick-order="p-1" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-forest hover:bg-forest-dark text-white font-bold text-sm transition active:scale-95">
+                <span>Order Feast Combo</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </div>
+          <div class="bg-terracotta p-8 sm:p-12 flex items-center justify-center relative">
+            <img src="images/product-2.jpg" alt="Raidan Kerala Feast Trio" class="w-64 h-64 sm:w-72 sm:h-72 object-cover rounded-2xl shadow-xl border-4 border-white/80">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. LIMITED TIME OFFER WITH LIVE COUNTDOWN -->
+    <section class="py-16 lg:py-24 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-crimson">Seasonal Small Batch</span>
+          <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 mt-1">Limited Time Kitchen Specials</h2>
+        </div>
+
+        <div id="limited-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          <!-- Rendered by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. OUR JOURNEY -->
+    <section id="journey" class="py-16 lg:py-24 bg-cream">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+            <img src="images/product-1.jpg" alt="Hand-ground Malabar spices" class="w-full h-48 sm:h-60 object-cover rounded-2xl shadow-sm">
+            <img src="images/product-2.jpg" alt="Cold-pressed gingelly oil" class="w-full h-48 sm:h-60 object-cover rounded-2xl shadow-sm mt-6">
+          </div>
+          <div class="lg:col-span-6 space-y-5">
+            <span class="text-xs font-extrabold uppercase tracking-widest text-crimson">Our Story</span>
+            <h2 class="font-serif font-extrabold text-3xl sm:text-4xl text-stone-900 leading-tight">
+              From a Kerala Family Kitchen to Tables Across India &amp; the GCC
+            </h2>
+            <p class="text-stone-600 leading-relaxed">
+              Every jar of Raidan Pickles is prepared in small batches using sun-dried spices, wood-churned sesame oil, and zero artificial preservatives. We slow-roast our masalas by hand so every spoonful carries the warmth of home.
+            </p>
+            <ul class="space-y-2.5 text-sm font-semibold text-stone-800">
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-forest"></span>100% Cold-Pressed Gingelly Oil</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-forest"></span>Zero Artificial Preservatives or Vinegar</li>
+              <li class="flex items-center gap-2.5"><span class="w-2 h-2 rounded-full bg-forest"></span>Hygienically Sealed for Long-Distance Travel</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 9. FOOTER -->
+  <footer id="footer" class="bg-forest text-white pt-14 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-white/15">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <img src="images/logo.png" alt="Raidan Logo" class="w-10 h-10 rounded-full bg-white p-0.5 object-cover">
+            <span class="font-serif font-extrabold text-xl">Raidan Pickles</span>
+          </div>
+          <p class="text-sm text-white/80 leading-relaxed max-w-xs">
+            Authentic homemade Kerala pickles crafted in small batches with pure cold-pressed oil and hand-ground spices.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-gold">Quick Links</h3>
+          <ul class="space-y-2 text-sm text-white/80">
+            <li><a href="#hero" class="hover:text-white transition">Home</a></li>
+            <li><a href="#products" class="hover:text-white transition">All Pickles</a></li>
+            <li><a href="#journey" class="hover:text-white transition">Our Story</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h3 class="text-xs font-extrabold uppercase tracking-widest text-gold">Kitchen &amp; Orders</h3>
+          <p class="text-sm text-white/80">Kozhikode, Kerala, India</p>
+          <p class="text-sm text-white/80">orders@raidanpickles.example</p>
+          <button type="button" id="footer-bag-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold text-stone-900 font-bold text-xs hover:bg-gold-light transition">
+            Open Cart
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+        <p>&copy; 2026 Raidan Pickles. All rights reserved.</p>
+        <p>Handcrafted in Kerala • All-India &amp; GCC Shipping</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. QUICK ORDER MODAL -->
+  <div id="quick-order-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-product-name">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-stone-200">
+      <div class="relative h-60 bg-white p-2 flex items-center justify-center border-b border-stone-100">
+        <img id="modal-product-img" src="images/Raidan Fish Tuna Pickle Poster.png" alt="" class="w-full h-full object-contain">
+        <button id="close-modal-btn" type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-white/90 hover:bg-white text-stone-900 font-bold flex items-center justify-center shadow" aria-label="Close modal">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div>
+          <h3 id="modal-product-name" class="font-serif font-extrabold text-2xl text-stone-900">Fish Pickle</h3>
+          <p id="modal-product-desc" class="text-sm text-stone-600 mt-1"></p>
+        </div>
+
+        <!-- Weight Selector -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-stone-500 mb-2">Select Jar Size</label>
+          <div class="grid grid-cols-2 gap-3">
+            <button type="button" data-weight="500g" class="weight-option py-2.5 px-4 rounded-xl border-2 border-crimson bg-crimson/5 text-sm font-bold text-crimson transition">500g (1/2 kg)</button>
+            <button type="button" data-weight="1kg" class="weight-option py-2.5 px-4 rounded-xl border-2 border-stone-200 text-sm font-bold text-stone-700 hover:border-crimson transition">1 kg</button>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <div>
+            <span class="text-xs text-stone-500 block">Price</span>
+            <span id="modal-product-price" class="font-serif font-extrabold text-2xl text-stone-900">₹490</span>
+          </div>
+          <button id="modal-add-to-bag" type="button" class="px-6 py-3 rounded-full bg-crimson hover:bg-crimson-dark text-white font-bold text-sm transition active:scale-95">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. SLIDE-OUT SHOPPING BAG DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/50 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <h3 class="font-serif font-extrabold text-xl text-stone-900">Your Cart</h3>
+        <button id="close-cart-btn" type="button" class="w-9 h-9 rounded-full hover:bg-stone-100 text-stone-700 font-bold flex items-center justify-center" aria-label="Close Bag">✕</button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- Rendered by js/app.js -->
+      </div>
+
+      <div class="p-5 border-t border-stone-200 bg-cream space-y-4">
+        <div>
+          <div class="flex items-center justify-between text-base font-bold text-stone-900">
+            <span>Total Amount</span>
+            <span id="cart-total-price" class="font-serif text-2xl text-crimson">₹0</span>
+          </div>
+          <p class="text-xs text-stone-500 text-right mt-0.5">* Shipping Charge Extra</p>
+        </div>
+        <a id="whatsapp-checkout-btn" href="#" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 py-3.5 px-6 rounded-full bg-forest hover:bg-forest-dark text-white font-bold text-sm transition active:scale-95">
+          <span>Order via WhatsApp</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
