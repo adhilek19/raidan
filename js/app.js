@@ -1,12 +1,6 @@
 const WHATSAPP_PHONE = '919037432044';
 
-const CATEGORIES = [
-  { id: 'all', label: 'All Pickles' },
-  { id: 'seafood', label: 'Seafood' },
-  { id: 'meat', label: 'Meat Cuts' }
-];
-
-const PRODUCTS_PAIRINGS = [
+const DEFAULT_PRODUCTS = [
   {
     id: 'p-1',
     name: 'Raidan Fish (Tuna) Pickle',
@@ -53,13 +47,58 @@ const PRODUCTS_PAIRINGS = [
   }
 ];
 
-const PRODUCTS_LIMITED = [];
-
-const ALL_PRODUCTS = [...PRODUCTS_PAIRINGS, ...PRODUCTS_LIMITED];
-
-let selectedCategory = 'all';
+let ALL_PRODUCTS = [...DEFAULT_PRODUCTS];
 let activeModalProduct = ALL_PRODUCTS[0];
 let activeModalWeight = '500g';
+
+async function fetchLiveProducts() {
+  const url = window.RAIDAN_SUPABASE_URL;
+  const key = window.RAIDAN_SUPABASE_ANON_KEY;
+  if (!url || !key || url.includes('YOUR_SUPABASE') || key.includes('YOUR_SUPABASE') || !window.supabase) {
+    return;
+  }
+
+  try {
+    const client = window.supabase.createClient(url, key);
+    const { data, error } = await client
+      .from('products')
+      .select('*')
+      .order('sort_order', { ascending: true })
+      .order('created_at', { ascending: true });
+
+    if (!error && Array.isArray(data) && data.length > 0) {
+      ALL_PRODUCTS = data.map((row) => ({
+        id: row.id,
+        name: row.name,
+        weight: row.weight || '500g / 1kg',
+        rating: row.rating || '5.0',
+        desc: row.description || '',
+        price500g: row.price_500g,
+        price1kg: row.price_1kg,
+        image: row.image_url,
+        category: row.category || 'seafood'
+      }));
+      activeModalProduct = ALL_PRODUCTS[0];
+    }
+  } catch {
+    // Fallback to DEFAULT_PRODUCTS silently
+  }
+}
+
+function renderPromoSlider() {
+  const track = document.getElementById('promo-slider-track');
+  if (!track || ALL_PRODUCTS.length === 0) return;
+
+  const cardsHtml = ALL_PRODUCTS.map(
+    (p) => `
+      <div class="w-44 sm:w-52 shrink-0 bg-white rounded-2xl p-2 shadow-lg overflow-hidden">
+        <img src="${p.image}" alt="${p.name}" class="w-full h-44 sm:h-52 object-contain">
+      </div>
+    `
+  ).join('');
+
+  track.innerHTML = cardsHtml + cardsHtml;
+}
 
 let cart = (() => {
   try {
@@ -80,36 +119,6 @@ function saveCart() {
 
 function getUnitPrice(product, weight) {
   return weight === '1kg' ? product.price1kg : product.price500g;
-}
-
-function renderCategories() {
-  const container = document.getElementById('category-filters');
-  if (!container) return;
-
-  container.innerHTML = CATEGORIES.map((cat) => {
-    const isActive = cat.id === selectedCategory;
-    return `
-      <button
-        type="button"
-        data-category="${cat.id}"
-        class="px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition ${
-          isActive
-            ? 'bg-forest text-white shadow-sm'
-            : 'bg-cream text-stone-700 hover:bg-cream-dark border border-stone-200'
-        }"
-      >
-        ${cat.label}
-      </button>
-    `;
-  }).join('');
-
-  container.querySelectorAll('button[data-category]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      selectedCategory = btn.dataset.category;
-      renderCategories();
-      renderProductsGrid('pairings-grid', PRODUCTS_PAIRINGS, true);
-    });
-  });
 }
 
 function createProductCard(product) {
@@ -301,30 +310,12 @@ function closeCartDrawer() {
   drawer.classList.remove('flex');
 }
 
-function startCountdown() {
-  let secondsLeft = 4 * 3600 + 32 * 60 + 18;
-  const hEl = document.getElementById('timer-hours');
-  const mEl = document.getElementById('timer-mins');
-  const sEl = document.getElementById('timer-secs');
-  if (!hEl || !mEl || !sEl) return;
-
-  setInterval(() => {
-    secondsLeft = secondsLeft > 0 ? secondsLeft - 1 : 4 * 3600;
-    const h = String(Math.floor(secondsLeft / 3600)).padStart(2, '0');
-    const m = String(Math.floor((secondsLeft % 3600) / 60)).padStart(2, '0');
-    const s = String(secondsLeft % 60).padStart(2, '0');
-    hEl.textContent = h;
-    mEl.textContent = m;
-    sEl.textContent = s;
-  }, 1000);
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-  renderProductsGrid('pairings-grid', PRODUCTS_PAIRINGS, false);
-  renderProductsGrid('limited-grid', PRODUCTS_LIMITED, false);
+document.addEventListener('DOMContentLoaded', async () => {
+  await fetchLiveProducts();
+  renderProductsGrid('pairings-grid', ALL_PRODUCTS, false);
+  renderPromoSlider();
   bindQuickOrderButtons(document);
   renderCart();
-  startCountdown();
 
   document.getElementById('header-bag-btn')?.addEventListener('click', openCartDrawer);
   document.getElementById('footer-bag-btn')?.addEventListener('click', openCartDrawer);
